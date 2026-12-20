@@ -1,4 +1,9 @@
-whisper
-pydub
-tqdm
-rarfile
+# Whisper (the PyPI package is "openai-whisper"; "whisper" is a different project).
+# For a smaller, CPU-only PyTorch install first:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+openai-whisper>=20240930
+pydub>=0.25
+tqdm>=4.66
+rarfile>=4.1
+imageio-ffmpeg>=0.5
+customtkinter>=5.2

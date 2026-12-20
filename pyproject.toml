@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audio-transcription-tool"
+version = "2.0.0"
+description = "Transcribes folders of audio files (and .zip/.rar archives) with OpenAI Whisper."
+readme = "readme.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "openai-whisper>=20240930",
+    "pydub>=0.25",
+    "tqdm>=4.66",
+    "rarfile>=4.1",
+    "imageio-ffmpeg>=0.5",
+    "customtkinter>=5.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pyinstaller>=6.10"]
+
+[project.scripts]
+audio-transcription = "audio_transcription.ui.cli:main"
+
+[project.gui-scripts]
+audio-transcription-gui = "audio_transcription.ui.gui:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
